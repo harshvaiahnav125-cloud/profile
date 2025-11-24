@@ -1,0 +1,612 @@
+Harsh Vaishnav:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harsh Vaishnav | Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    body {
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid #1f2937;
+      z-index: 1000;
+    }
+    .nav-container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.2rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #e5e7eb;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #38bdf8;
+      border-bottom-color: #38bdf8;
+    }
+    /* Mobile nav button */
+    .menu-toggle {
+      display: none;
+      font-size: 1.4rem;
+      background: none;
+      border: none;
+      color: #e5e7eb;
+      cursor: pointer;
+    }
+    /* Sections general */
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 5rem 1.3rem 3rem;
+      min-height: 100vh;
+    }
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 40%;
+      height: 3px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      border-radius: 10px;
+    }
+    /* Home */
+    #home {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      padding-top: 6rem;
+    }
+    .home-text {
+      flex: 1 1 260px;
+    }
+    .home-text h1 {
+      font-size: 2.4rem;
+      margin-bottom: 0.6rem;
+    }
+    .home-text h2 {
+      font-size: 1.1rem;
+      color: #9ca3af;
+      margin-bottom: 1rem;
+    }
+    .highlight {
+      color: #38bdf8;
+    }
+    .home-text p {
+      max-width: 480px;
+      font-size: 0.98rem;
+      color: #d1d5db;
+      line-height: 1.6;
+    }
+    .btn-primary {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0f172a;
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+      transition: 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.6);
+    }
+    .home-card {
+      flex: 1 1 230px;
+      max-width: 340px;
+      background: radial-gradient(circle at top, #1f2937, #020617);
+      border-radius: 1.3rem;
+      padding: 1.7rem;
+      border: 1px solid #1f2937;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 999px;
+      border: 3px solid #38bdf8;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .home-card h3 {
+      margin-bottom: 0.4rem;
+    }
+    .home-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid #374151;
+      color: #9ca3af;
+    }
+/* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .about-text {
+      font-size: 0.98rem;
+      color: #d1d5db;
+      line-height: 1.7;
+    }
+    .about-list li {
+      margin-bottom: 0.6rem;
+      color: #e5e7eb;
+      font-size: 0.95rem;
+    }
+    .about-list span {
+      color: #9ca3af;
+    }
+    /* Skills */
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: #020617;
+      border-radius: 0.9rem;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid #1f2937;
+    }
+    .skill-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.7rem;
+    }
+    .skill-bar {
+      background: #111827;
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+    .skill-level {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+    }
+    .skill-label {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+    /* Education */
+    .timeline {
+      border-left: 2px solid #1f2937;
+      margin-top: 1rem;
+      padding-left: 1.3rem;
+    }
+    .timeline-item {
+      margin-bottom: 1.4rem;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.1rem;
+      top: 3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+    }
+    .timeline-item h3 {
+      font-size: 1rem;
+    }
+    .timeline-item span {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+    .project-card {
+      background: #020617;
+      border-radius: 1rem;
+      padding: 1.2rem 1.3rem;
+      border: 1px solid #1f2937;
+      transition: 0.2s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
+    }
+    .project-card h3 {
+      margin-bottom: 0.4rem;
+      font-size: 1.02rem;
+    }
+    .project-card p {
+      font-size: 0.9rem;
+      color: #d1d5db;
+      margin-bottom: 0.6rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid #374151;
+      color: #9ca3af;
+      margin-right: 0.3rem;
+      margin-top: 0.1rem;
+    }
+    /* Hobbies */
+    .hobby-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 0.6rem;
+    }
+    .hobby {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      font-size: 0.88rem;
+      color: #e5e7eb;
+    }
+    /* Contact */
+    #contact {
+      padding-bottom: 4rem;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.1fr;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .contact-info p {
+      font-size: 0.96rem;
+      color: #d1d5db;
+      margin-bottom: 0.5rem;
+    }
+    .contact-info span {
+      color: #9ca3af;
+    }
+    .contact-form {
+      background: #020617;
+      border-radius: 1rem;
+      padding: 1.3rem 1.4rem;
+      border: 1px solid #1f2937;
+    }
+    .contact-form label {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.5rem;
+      border: 1px solid #1f2937;
+      margin-bottom: 0.8rem;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5);
+    }
+.contact-form button {
+      width: 100%;
+      border-radius: 999px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.8rem;
+      color: #6b7280;
+      border-top: 1px solid #1f2937;
+      background: #020617;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: 56px;
+        right: 0;
+        width: 100%;
+        background: #020617;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.7rem 1.2rem 0.9rem;
+        display: none;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      #home {
+        padding-top: 5.5rem;
+      }
+      section {
+        padding-top: 4.5rem;
+      }
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .home-card {
+        margin-bottom: 1.5rem;
+      }
+    }
+  </style>
+</head>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">Harsh<span class="highlight">.</span></div>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skill</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#hobbies">Hobbies</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <!-- Home -->
+  <section id="home">
+    <div class="home-text">
+      <h1>Hi, I'm <span class="highlight">Harsh Vaishnav</span></h1>
+      <h2>Aspiring Developer & Educator</h2>
+      <p>
+        Passionate about learning algorithms, C programming, and creating clear
+        educational materials that make mathematics and computer science simple
+        for students.
+      </p>
+      <a href="#contact" class="btn-primary">Get in touch</a>
+    </div>
+    <div class="home-card">
+      <div class="avatar">H</div>
+      <h3>Profile Snapshot</h3>
+      <p style="font-size:0.9rem; color:#d1d5db; margin-top:0.4rem;">
+        Focused on building logic, designing flowcharts, and writing clean C
+        programs for real classroom use.
+      </p>
+      <div class="home-tags">
+        <span class="tag">C Programming</span>
+        <span class="tag">Algorithms</span>
+        <span class="tag">Math Teaching</span>
+        <span class="tag">Learning Mindset</span>
+      </div>
+    </div>
+  </section>
+  <!-- About -->
+  <section id="about">
+    <h2 class="section-title">About</h2>
+    <div class="about-grid">
+      <p class="about-text">
+        I'am dedicated to understanding the basics of computer science and
+        using them to solve everyday educational problems. With a strong
+        interest in algorithms and flowcharts, I'am enjoys breaking complex
+        ideas into simple, visual steps that students can follow easily.
+      </p>
+      <ul class="about-list">
+        <li><span>Name:</span> Harsh Vaishnav</li>
+        <li><span>Role:</span> Student  (C & css)</li>
+        <li><span>Focus:</span> C programing/HTML,CSS</li>
+        <li><span>Location:</span>Ajmer India</li>
+      </ul>
+    </div>
+  </section>
+  <!-- Skills -->
+  <section id="skills">
+    <h2 class="section-title">Skill</h2>
+    <div class="skills-container">
+      <div class="skill-card">
+        <h3>C Programming</h3>
+        <div class="skill-bar">
+          <div class="skill-level" style="width:70%;"></div>
+        </div>
+        <div class="skill-label">Basics, input/output, loops, simple projects</div>
+      </div>
+      <div class="skill-card">
+        <h3>HTML & Css</h3>
+<div class="skill-bar">
+          <div class="skill-level" style="width:80%;"></div>
+        </div>
+        <div class="skill-label">Problem breakdown, stepwise logic, dry run</div>
+      </div>
+      <div class="skill-card">
+        <h3>C programin</h3>
+        <div class="skill-bar">
+          <div class="skill-level" style="width:75%;"></div>
+        </div>
+        <div class="skill-label">Question papers, unit conversions, practice sets</div>
+      </div>
+      <div class="skill-card">
+        <h3>Web Basics (HTML & CSS)</h3>
+        <div class="skill-bar">
+          <div class="skill-level" style="width:55%;"></div>
+        </div>
+        <div class="skill-label">Simple, responsive layouts & styling</div>
+      </div>
+    </div>
+  </section>
+  <!-- Education -->
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>Computer Science Fundamentals</h3>
+        <span>Focus: C programming, basic data structures</span>
+        <p style="font-size:0.9rem; color:#d1d5db; margin-top:0.3rem;">
+          Learning core programming concepts, problem-solving techniques, and
+          structured programming using C language.
+        </p>
+      </div>
+      <div class="timeline-item">
+        <h3>Mathematics Education</h3>
+        <span>Middle school level (Class 8)</span>
+        <p style="font-size:0.9rem; color:#d1d5db; margin-top:0.3rem;">
+          Working with arithmetic, unit conversions, and application-oriented
+          problems designed for students.
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- Projects -->
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>Simple C Calculator</h3>
+        <p>
+          Console-based calculator that performs basic arithmetic operations
+          with clear input and output formatting.
+        </p>
+        <span class="badge">C</span>
+        <span class="badge">Beginner</span>
+      </div>
+      <div class="project-card">
+        <h3>Unit Conversion Toolkit</h3>
+        <p>
+          Set of algorithms and flowcharts for converting kilometers, inches,
+          Celsius, and more, useful in class practice.
+        </p>
+        <span class="badge">Algorithms</span>
+        <span class="badge">Education</span>
+      </div>
+      <div class="project-card">
+        <h3>Class 8 Math Question Paper</h3>
+        <p>
+          Designed a complete worksheet focused on multiplication and everyday
+          word problems for students.
+        </p>
+        <span class="badge">Teaching</span>
+        <span class="badge">Mathematics</span>
+      </div>
+    </div>
+  </section>
+  <!-- Hobbies -->
+  <section id="hobbies">
+    <h2 class="section-title">Hobbies</h2>
+    <p style="font-size:0.96rem; color:#d1d5db; margin-top:0.4rem;">
+      Outside of studies, Harsh enjoys activities that improve logical thinking
+      and creativity.
+    </p>
+    <div class="hobby-list">
+      <span class="hobby">Practicing coding problems</span>
+      <span class="hobby">Designing flowcharts</span>
+      <span class="hobby">Creating math worksheets</span>
+      <span class="hobby">Watching tech tutorials</span>
+      <span class="hobby">Reading about new tools</span>
+    </div>
+  </section>
+  <!-- Contact -->
+  <section id="contact">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>
+          <span>Email:</span> harshvaiasnav135@gmail.com
+        </p>
+        <p>
+          <span>Phone:</span> +91-9462800270
+        </p>
+        <p style="margin-top:0.7rem;">
+          Feel free to reach out for collaboration on educational projects, C
+          programming practice, or algorithm design.
+        </p>
+      </div>
+      <form class="contact-form">
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Enter your name" />
+<label for="email">Email</label>
+        <input id="email" type="email" placeholder="Enter your email" />
+        <label for="message">Message</label>
+        <textarea id="message" rows="4" placeholder="Write your message"></textarea>
+        <button type="submit" class="btn-primary">Send Message</button>
+      </form>
+    </div>
+  </section>
+  <footer>
+    © 2025 Harsh Vaishnav. All rights reserved.
+  </footer>
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById("navLinks");
+      nav.classList.toggle("show");
+    }
+  </script>
+</body>
+</html>
